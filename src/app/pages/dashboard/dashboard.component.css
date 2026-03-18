@@ -1,0 +1,8 @@
+/* src/app/pages/dashboard/dashboard.component.css */
+.container {
+    max-width: 600px;
+  }
+  .card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+  }

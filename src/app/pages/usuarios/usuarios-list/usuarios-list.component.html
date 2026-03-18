@@ -1,0 +1,179 @@
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+
+<h4 class="mb-0">👤 Usuarios</h4>
+
+<button class="btn btn-light btn-sm"
+(click)="abrirModal()">
+➕ Nuevo Usuario
+</button>
+
+</div>
+
+<div class="card-body">
+
+<div *ngIf="cargando" class="text-center">
+<div class="spinner-border"></div>
+</div>
+
+<table *ngIf="!cargando" class="table table-hover text-center">
+
+<thead class="table-light">
+
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Usuario</th>
+<th>Correo</th>
+<th>Rol</th>
+<th>Estado</th>
+<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let u of usuarios; trackBy: trackByUsuario">
+
+<td>{{u.idUsuarios}}</td>
+<td>{{u.nombre}}</td>
+<td>{{u.username}}</td>
+<td>{{u.correo}}</td>
+<td>{{u.rol?.nombre}}</td>
+
+<td>
+<span class="badge bg-success" *ngIf="u.estado==1">Activo</span>
+<span class="badge bg-danger" *ngIf="u.estado==0">Inactivo</span>
+</td>
+
+<td class="d-flex justify-content-center gap-2">
+
+<button
+class="btn btn-warning btn-sm rounded-pill"
+(click)="editarUsuario(u.idUsuarios)">
+✏
+</button>
+
+<button
+class="btn btn-danger btn-sm rounded-pill"
+(click)="eliminarUsuario(u.idUsuarios)">
+🗑
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade" id="usuarioModal">
+
+<div class="modal-dialog modal-lg">
+
+<div class="modal-content">
+
+<div class="modal-header bg-dark text-white">
+
+<h5 class="modal-title">
+{{ usuarioEditandoId ? 'Editar Usuario' : 'Nuevo Usuario' }}
+</h5>
+
+<button
+type="button"
+class="btn-close btn-close-white"
+(click)="cerrarModal()">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<form [formGroup]="usuarioForm"
+(ngSubmit)="guardarUsuario()">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<input
+type="text"
+class="form-control"
+placeholder="Nombre"
+formControlName="nombre">
+</div>
+
+<div class="col-md-6">
+<input
+type="text"
+class="form-control"
+placeholder="Username"
+formControlName="username">
+</div>
+
+<div class="col-md-6">
+<input
+type="email"
+class="form-control"
+placeholder="Correo"
+formControlName="correo">
+</div>
+
+<div class="col-md-6">
+<input
+type="password"
+class="form-control"
+placeholder="Password"
+formControlName="password">
+</div>
+
+<div class="col-md-6">
+<select class="form-select" formControlName="rol">
+<option [ngValue]="1">Administrador</option>
+<option [ngValue]="2">Usuario</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<select class="form-select" formControlName="estado">
+<option [ngValue]="1">Activo</option>
+<option [ngValue]="0">Inactivo</option>
+</select>
+</div>
+
+</div>
+
+<div class="mt-4 text-end">
+
+<button
+type="submit"
+class="btn btn-success rounded-pill px-4"
+[disabled]="usuarioForm.invalid">
+
+💾 Guardar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

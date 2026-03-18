@@ -1,0 +1,191 @@
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top-4">
+
+<h4 class="mb-0">
+<i class="bi bi-arrow-left-right"></i> Movimientos
+</h4>
+
+<button class="btn btn-light btn-sm" (click)="abrirModal()">
+➕ Registrar
+</button>
+
+</div>
+
+<div class="card-body">
+
+<div *ngIf="cargando" class="text-center">
+<div class="spinner-border"></div>
+</div>
+
+<table *ngIf="!cargando" class="table table-hover text-center">
+
+<thead class="table-light">
+
+<tr>
+<th>ID</th>
+<th>Producto</th>
+<th>Tipo</th>
+<th>Cantidad</th>
+<th>Motivo</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let m of movimientos; trackBy: trackByMovimiento">
+
+<td>{{m.idMovimientos}}</td>
+
+<td>{{m.producto?.nombre}}</td>
+
+<td>
+
+<span class="badge bg-success" *ngIf="m.tipo=='Entrada'">Entrada</span>
+
+<span class="badge bg-danger" *ngIf="m.tipo=='Salida'">Salida</span>
+
+</td>
+
+<td>{{m.cantidad}}</td>
+
+<td>{{m.motivo}}</td>
+
+<td>{{m.fecha | date:'yyyy-MM-dd HH:mm:ss':'UTC'}}</td>
+
+<td class="d-flex justify-content-center gap-2">
+
+<button class="btn btn-warning btn-sm rounded-pill px-2"
+(click)="editarMovimiento(m.idMovimientos)">
+✏ Editar
+</button>
+
+<button class="btn btn-danger btn-sm rounded-pill px-2"
+(click)="eliminarMovimiento(m.idMovimientos)">
+🗑 Eliminar
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade" id="movimientoModal">
+
+<div class="modal-dialog modal-lg modal-dialog-centered">
+
+<div class="modal-content rounded-4 border-0 shadow">
+
+<div class="modal-header bg-primary text-white">
+
+<h5 class="modal-title">
+{{movimientoEditandoId ? 'Editar Movimiento':'Nuevo Movimiento'}}
+</h5>
+
+<button type="button"
+class="btn-close btn-close-white"
+(click)="cerrarModal()"></button>
+
+</div>
+
+<div class="modal-body">
+
+<form [formGroup]="movimientoForm" (ngSubmit)="guardarMovimiento()">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+
+<select class="form-select" formControlName="tipo">
+
+<option [ngValue]="null" disabled>Seleccione tipo</option>
+
+<option value="Entrada">Entrada</option>
+<option value="Salida">Salida</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+<input type="number"
+class="form-control"
+placeholder="Cantidad"
+formControlName="cantidad">
+
+</div>
+
+<div class="col-md-6">
+
+<select class="form-select"
+formControlName="producto_id">
+
+<option [ngValue]="null" disabled>Seleccione producto</option>
+
+<option *ngFor="let p of productos"
+[ngValue]="p.id">
+
+{{p.nombre}}
+
+</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6">
+
+<input type="text"
+class="form-control"
+placeholder="Motivo"
+formControlName="motivo">
+
+</div>
+
+</div>
+
+<div class="mt-4 text-end">
+
+<button type="button"
+class="btn btn-secondary me-2"
+(click)="cerrarModal()">
+Cancelar
+</button>
+
+<button type="submit"
+class="btn btn-success rounded-pill px-4"
+[disabled]="movimientoForm.invalid">
+
+💾 Guardar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

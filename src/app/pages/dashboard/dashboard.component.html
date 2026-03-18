@@ -1,0 +1,102 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+  
+      <!-- Logo -->
+      <a class="navbar-brand fw-bold">
+        📦 Sistema Inventario
+      </a>
+  
+      <!-- Botón responsive -->
+      <button class="navbar-toggler" 
+              type="button" 
+              data-bs-toggle="collapse" 
+              data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+  
+        <!-- Lado izquierdo -->
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  
+          <li class="nav-item">
+            <a class="nav-link" 
+               routerLink="dashboard" 
+               routerLinkActive="active">
+              🏠 Dashboard
+            </a>
+          </li>
+  
+          <li class="nav-item">
+            <a class="nav-link" 
+               routerLink="productos" 
+               routerLinkActive="active">
+              📦 Productos
+            </a>
+          </li>
+
+          <li class="nav-item">
+          <a class="nav-link" 
+              routerLink="productos-series" 
+              routerLinkActive="active">
+            💻 Productos Series
+          </a>
+        </li>
+
+          <li class="nav-item">
+              <a class="nav-link"
+              routerLink="movimientos"
+              routerLinkActive="active">
+              🔄 Movimientos
+              </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" 
+               routerLink="categorias" 
+               routerLinkActive="active">
+              📂 Categorías
+            </a>
+          </li>
+
+          <li class="nav-item">
+             <a class="nav-link"
+                routerLink="ubicaciones"
+               routerLinkActive="active">
+               📍 Ubicaciones
+             </a>
+          </li>
+
+          <li class="nav-item">
+             <a class="nav-link"
+              routerLink="usuarios"
+              routerLinkActive="active">
+             👤 Usuarios
+            </a>
+           </li>
+  
+        </ul>
+  
+        <!-- Lado derecho -->
+        <div class="d-flex align-items-center text-white">
+  
+          <span class="me-3">
+            👤 {{ username }}
+          </span>
+  
+          <button class="btn btn-outline-light btn-sm"
+                  (click)="logout()">
+            Cerrar sesión
+          </button>
+  
+        </div>
+  
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Contenido -->
+  <div class="container mt-4">
+    <router-outlet></router-outlet>
+  </div>

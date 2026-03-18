@@ -1,0 +1,152 @@
+<div class="container mt-4">
+
+    <div class="card shadow rounded-4">
+  
+      <!-- HEADER -->
+      <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+          Gestión de Categorías
+        </h5>
+  
+        <button 
+          class="btn btn-light btn-sm rounded-pill px-3"
+          (click)="abrirModal()">
+          ➕ Nueva Categoría
+        </button>
+      </div>
+  
+      <!-- BODY -->
+      <div class="card-body">
+  
+        <!-- SPINNER -->
+        <div *ngIf="cargando" class="text-center py-4">
+          <div class="spinner-border text-primary"></div>
+        </div>
+  
+        <!-- TABLA -->
+        <div *ngIf="!cargando && categorias.length > 0" class="table-responsive">
+          <table class="table table-hover align-middle text-center">
+  
+            <thead class="table-light">
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Prefijo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+  
+            <tbody>
+              <tr *ngFor="let categoria of categorias">
+  
+                <td class="fw-bold">{{ categoria.idCategorias }}</td>
+                <td>{{ categoria.nombre }}</td>
+                <td>{{ categoria.prefijo }}</td>
+  
+                <td>
+                  <span class="badge bg-success" *ngIf="categoria.estado == 1">
+                    Activo
+                  </span>
+                  <span class="badge bg-danger" *ngIf="categoria.estado == 0">
+                    Inactivo
+                  </span>
+                </td>
+  
+                <td class="d-flex justify-content-center gap-2">
+  
+                  <button 
+                    class="btn btn-warning btn-sm rounded-pill px-3"
+                    (click)="editarCategoria(categoria)">
+                    ✏ Editar
+                  </button>
+  
+                  <button 
+                    class="btn btn-danger btn-sm rounded-pill px-3"
+                    (click)="eliminarCategoria(categoria.idCategorias!)">
+                    🗑 Eliminar
+                  </button>
+  
+                </td>
+  
+              </tr>
+            </tbody>
+  
+          </table>
+        </div>
+  
+        <!-- VACÍO -->
+        <div *ngIf="!cargando && categorias.length === 0"
+             class="text-center text-muted py-4">
+          No hay categorías registradas
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  
+  
+  <!-- MODAL -->
+  
+  <div class="modal fade" id="categoriaModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow rounded-4">
+  
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">
+            {{ categoriaEditandoId ? 'Editar Categoría' : 'Nueva Categoría' }}
+          </h5>
+          <button type="button"
+                  class="btn-close btn-close-white"
+                  (click)="cerrarModal()">
+          </button>
+        </div>
+  
+        <div class="modal-body">
+  
+          <form [formGroup]="categoriaForm"
+                (ngSubmit)="guardarCategoria()">
+  
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="nombre">
+            </div>
+  
+            <div class="mb-3">
+              <label class="form-label">Prefijo</label>
+              <input type="text"
+                     class="form-control"
+                     formControlName="prefijo">
+            </div>
+  
+            <div class="mb-3">
+              <label class="form-label">Estado</label>
+              <select class="form-select"
+                      formControlName="estado">
+                <option [ngValue]="1">Activo</option>
+                <option [ngValue]="0">Inactivo</option>
+              </select>
+            </div>
+  
+            <div class="text-end">
+              <button type="button"
+                      class="btn btn-secondary me-2"
+                      (click)="cerrarModal()">
+                Cancelar
+              </button>
+  
+              <button type="submit"
+                      class="btn btn-success"
+                      [disabled]="categoriaForm.invalid">
+                Guardar
+              </button>
+            </div>
+  
+          </form>
+  
+        </div>
+      </div>
+    </div>
+  </div>

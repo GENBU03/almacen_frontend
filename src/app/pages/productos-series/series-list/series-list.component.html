@@ -1,0 +1,230 @@
+<div class="container mt-5">
+
+<div class="card shadow-lg border-0 rounded-4">
+
+
+<div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top-4">
+<h4 class="mb-0">
+<i class="bi bi-upc-scan"></i> Productos Series
+</h4>
+
+<button class="btn btn-light btn-sm"
+(click)="abrirModal()">
+➕ Agregar
+</button>
+
+</div>
+
+<div class="card-body">
+
+<div *ngIf="cargando" class="text-center">
+<div class="spinner-border"></div>
+</div>
+
+<table *ngIf="!cargando" class="table table-hover text-center">
+
+<thead class="table-light">
+
+<tr>
+<th>ID</th>
+<th>Número Serie</th>
+<th>Producto</th>
+<th>Ubicación</th>
+<th>Estado</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let s of series; trackBy: trackBySerie">
+
+<td>{{s.idSerie}}</td>
+
+<td>{{s.numeroSerie}}</td>
+
+<td>{{s.producto?.nombre}}</td>
+
+<td>{{s.ubicaciones?.nombre}}</td>
+
+<td>
+<span class="badge bg-success" *ngIf="s.estado == 'Disponible'">Disponible</span>
+<span class="badge bg-danger" *ngIf="s.estado != 'Disponible'">No disponible</span>
+</td>
+
+<td>
+  {{ s.fechaRegistro | date:'yyyy-MM-dd HH:mm:ss':'UTC' }}
+
+</td>
+
+<td class="d-flex justify-content-center gap-2">
+
+<button
+class="btn btn-warning btn-sm rounded-pill px-2"
+(click)="editarSerie(s.idSerie)">
+✏ Editar
+</button>
+
+<button
+class="btn btn-danger btn-sm rounded-pill px-2"
+(click)="eliminarSerie(s.idSerie)">
+🗑 Eliminar
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade" id="serieModal" tabindex="-1">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+
+    <div class="modal-content rounded-4 border-0 shadow">
+
+      <!-- HEADER -->
+      <div class="modal-header bg-primary text-white">
+
+        <h5 class="modal-title">
+          {{ serieEditandoId ? 'Editar Serie' : 'Nueva Serie' }}
+        </h5>
+
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          (click)="cerrarModal()">
+        </button>
+
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <form [formGroup]="serieForm" (ngSubmit)="guardarSerie()">
+
+          <div class="row g-3">
+
+            <!-- NUMERO SERIE -->
+            <div class="col-md-6">
+
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Número de Serie"
+                formControlName="numeroSerie">
+
+            </div>
+
+            <!-- ESTADO -->
+            <div class="col-md-6">
+
+              <select
+                class="form-select"
+                formControlName="estado">
+
+                <option [ngValue]="null" disabled>
+                  Seleccione Estado
+                </option>
+
+                <option value="Disponible">
+                  Disponible
+                </option>
+
+                <option value="Asignado">
+                  Asignado
+                </option>
+
+              </select>
+
+            </div>
+
+            <!-- PRODUCTO -->
+            <div class="col-md-6">
+
+              <select
+                class="form-select"
+                formControlName="producto_id">
+
+                <option [ngValue]="null" disabled>
+                  Seleccione Producto
+                </option>
+
+                <option
+                  *ngFor="let p of productos"
+                  [ngValue]="p.id">
+
+                  {{ p.nombre }} - {{ p.marca }}
+
+                </option>
+
+              </select>
+
+            </div>
+
+            <!-- UBICACION -->
+            <div class="col-md-6">
+
+              <select
+                class="form-select"
+                formControlName="ubicacion_id">
+
+                <option [ngValue]="null" disabled>
+                  Seleccione Ubicación
+                </option>
+
+                <option
+                  *ngFor="let u of ubicaciones"
+                  [ngValue]="u.idUbicaciones">
+
+                  {{ u.nombre }}
+
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+          <!-- BOTON GUARDAR -->
+          <div class="mt-4 text-end">
+
+            <button type="button"
+                class="btn btn-secondary me-2"
+                (click)="cerrarModal()">
+                Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-success rounded-pill px-4"
+              [disabled]="serieForm.invalid">
+
+              💾 Guardar
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

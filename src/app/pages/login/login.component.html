@@ -1,0 +1,54 @@
+<div class="container-fluid vh-100 d-flex justify-content-center align-items-center bg-light">
+    <div class="card shadow-lg p-4" style="width: 380px; border-radius: 15px;">
+  
+      <div class="text-center mb-4">
+        <i class="fa-solid fa-warehouse fa-3x text-primary mb-3"></i>
+        <h4 class="fw-bold">Sistema de Almacén</h4>
+        <small class="text-muted">Iniciar sesión</small>
+      </div>
+  
+      <form (ngSubmit)="login()">
+  
+        <div class="mb-3">
+          <label class="form-label">Usuario</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <input 
+              type="text"
+              class="form-control"
+              [(ngModel)]="username"
+              name="username"
+              required>
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input 
+              type="password"
+              class="form-control"
+              [(ngModel)]="password"
+              name="password"
+              required>
+          </div>
+        </div>
+  
+        <button class="btn btn-primary w-100" type="submit">
+          <i class="fa-solid fa-right-to-bracket me-2"></i>
+          Ingresar
+        </button>
+  
+        <div *ngIf="error" class="alert alert-danger mt-3">
+          {{ error }}
+        </div>
+  
+      </form>
+  
+    </div>
+  </div>
